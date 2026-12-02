@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project · Animiso</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/dashboard" class="logo"><span class="logo-mark">◆</span> Animiso</a>
+    <div class="nav-links">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+      <a href="/dashboard" class="btn-ghost">← Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<main class="dash">
+  <header class="dash-head">
+    <div>
+      <h1 id="projTitle">Loading…</h1>
+      <p class="muted" id="projMeta"></p>
+    </div>
+    <div class="dash-actions" id="projActions"></div>
+  </header>
+
+  <section class="dash-section">
+    <h2>Milestones</h2>
+    <div id="milestonesList" class="milestones"></div>
+    <form id="milestoneForm" class="inline-form">
+      <input name="title" placeholder="New milestone…" required>
+      <input name="due_date" type="date">
+      <button type="submit" class="btn-primary">Add</button>
+    </form>
+  </section>
+
+  <section class="dash-section">
+    <h2>Post an update</h2>
+    <form id="updateForm" class="update-form">
+      <label>Title <input name="title" required placeholder="Week 3 — Landing page shipped"></label>
+      <label>Body <small>(supports **bold**, *italic*, `code`, [link](url), - bullets) · auto-saved draft</small>
+        <textarea id="updateBody" name="body" rows="5" required placeholder="What shipped, what's next…"></textarea>
+      </label>
+      <div class="update-form-row">
+        <label>Progress % <input name="progress" type="number" min="0" max="100" placeholder="0–100"></label>
+        <label>Hours <input name="hours" type="number" step="0.25" min="0" placeholder="0.5"></label>
+        <label>Milestone <select name="milestone_id" id="milestoneSelect"><option value="">— none —</option></select></label>
+        <label class="checkbox"><input name="milestone" type="checkbox"> ★ Flag as milestone</label>
+      </div>
+      <label>Attachments <input type="file" name="files" multiple></label>
+      <button type="submit" class="btn-primary">Publish</button>
+    </form>
+  </section>
+
+  <section class="dash-section">
+    <h2>Timeline</h2>
+    <div id="updatesList" class="timeline"></div>
+  </section>
+</main>
+
+<!-- Invoice Modal -->
+<div class="modal-backdrop hidden" id="invoiceModal">
+  <div class="modal modal-wide">
+    <h3>Invoice <span id="invNumber"></span></h3>
+    <div id="invoiceContent"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-close>Close</button>
+      <button type="button" class="btn-ghost" id="copyInvoiceBtn">Copy text</button>
+      <button type="button" class="btn-primary" id="printInvoiceBtn">Print / PDF</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/project.js"></script>
+</body>
+</html>
