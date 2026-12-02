@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in · Animiso</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="auth-body">
+<a href="/" class="auth-back">← Back</a>
+
+<div class="auth-card">
+  <h1 class="auth-logo"><span class="logo-mark">◆</span> Animiso</h1>
+  <p class="auth-tagline">Freelancer workspace</p>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <div class="auth-tabs">
+    <button class="auth-tab active" data-tab="login">Sign in</button>
+    <button class="auth-tab" data-tab="register">Create account</button>
+  </div>
+
+  <!-- LOGIN -->
+  <form id="loginForm" class="auth-form">
+    <label>Email
+      <input type="email" name="email" required autocomplete="email" placeholder="you@studio.com">
+    </label>
+    <label>Password
+      <span class="pw-wrap">
+        <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+      </span>
+    </label>
+    <div class="form-row">
+      <label class="checkbox"><input type="checkbox" name="remember"> Remember me (30 days)</label>
+      <a href="#" id="forgotLink" class="link-small">Forgot password?</a>
+    </div>
+    <button type="submit" class="btn-primary btn-block">Sign in</button>
+  </form>
+
+  <!-- REGISTER -->
+  <form id="registerForm" class="auth-form hidden">
+    <label>Your name
+      <input type="text" name="name" required placeholder="Alex Rivera">
+    </label>
+    <label>Business name <span class="opt">(optional)</span>
+      <input type="text" name="business_name" placeholder="Studio Rivera">
+    </label>
+    <label>Email
+      <input type="email" name="email" required placeholder="you@studio.com">
+    </label>
+    <label>Password <small>min 8 chars</small>
+      <span class="pw-wrap">
+        <input type="password" id="regPassword" name="password" required minlength="8" placeholder="••••••••">
+      </span>
+      <div class="pw-strength" data-pw-strength="regPassword"></div>
+    </label>
+    <button type="submit" class="btn-primary btn-block">Create account</button>
+  </form>
+
+  <!-- FORGOT -->
+  <form id="forgotForm" class="auth-form hidden">
+    <label>Your account email
+      <input type="email" name="email" required placeholder="you@studio.com">
+    </label>
+    <button type="submit" class="btn-primary btn-block">Send reset link</button>
+    <a href="#" id="backToLogin" class="link-small" style="display:block;text-align:center;margin-top:12px;">← Back to sign in</a>
+  </form>
+
+  <!-- RESET (auto-shown if ?reset=TOKEN) -->
+  <form id="resetForm" class="auth-form hidden">
+    <label>New password <small>min 8 chars</small>
+      <span class="pw-wrap">
+        <input type="password" id="newPassword" name="password" required minlength="8">
+      </span>
+      <div class="pw-strength" data-pw-strength="newPassword"></div>
+    </label>
+    <button type="submit" class="btn-primary btn-block">Reset password</button>
+  </form>
+
+  <div id="authError" class="auth-error hidden"></div>
+  <div id="authSuccess" class="auth-success hidden"></div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>
