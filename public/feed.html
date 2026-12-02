@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project updates</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/feed.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#7c5cff">
+</head>
+<body class="feed-body">
+
+<header class="feed-head">
+  <div class="feed-head-inner">
+    <div class="feed-brand">
+      <span class="logo-mark">◆</span>
+      <div>
+        <div class="feed-from" id="feedFrom">Loading…</div>
+        <div class="feed-for" id="feedFor"></div>
+      </div>
+    </div>
+    <div class="feed-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Theme">◐</button>
+      <div class="feed-live"><span class="pulse"></span>Live</div>
+    </div>
+  </div>
+</header>
+
+<main class="feed-main" id="feedMain">
+  <div class="feed-loading">Fetching your updates…</div>
+</main>
+
+<footer class="feed-footer">
+  <span>Powered by <strong>Animiso</strong></span>
+  <span id="feedUpdated"></span>
+</footer>
+
+<script>window.__TOKEN = location.pathname.split('/').pop();</script>
+<script src="/js/ui.js"></script>
+<script src="/js/feed.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>
