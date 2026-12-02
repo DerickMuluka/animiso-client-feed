@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animiso — Client Update Feed</title>
+<link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><span class="logo-mark">◆</span> Animiso</a>
+    <div class="nav-links">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+      <a href="/login" class="btn-ghost">Sign in</a>
+      <a href="/login#register" class="btn-primary">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge">⚡ No framework · under 100ms · zero client logins</div>
+  <h1>The client update feed<br>that <em>saves 4.2 hours a week</em>.</h1>
+  <p class="hero-sub">One permanent link per client. Post an update once. They see everything. No logins. No apps.</p>
+  <div class="hero-cta">
+    <a href="/login#register" class="btn-primary btn-lg">Create free account</a>
+    <a href="#features" class="btn-ghost btn-lg">How it works</a>
+  </div>
+  <div class="hero-metrics">
+    <div class="metric"><strong>4.2h</strong><span>saved / week</span></div>
+    <div class="metric"><strong>&lt;100ms</strong><span>page load</span></div>
+    <div class="metric"><strong>0</strong><span>client logins</span></div>
+    <div class="metric"><strong>∞</strong><span>updates / client</span></div>
+  </div>
+</header>
+
+<section class="features" id="features">
+  <div class="feature-card"><div class="feature-icon">01</div><h3>Add a client</h3><p>Name, email, company. Get a permanent, unguessable private feed link instantly.</p></div>
+  <div class="feature-card"><div class="feature-icon">02</div><h3>Post updates</h3><p>Rich formatting, file attachments, milestone tagging, hour logging, progress tracking, invoices.</p></div>
+  <div class="feature-card"><div class="feature-icon">03</div><h3>Share the link</h3><p>One link, forever. Clients open it, react, comment. Zero login, zero friction.</p></div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner"><span>© 2025 Animiso v3</span><a href="/login">Sign in</a></div>
+</footer>
+
+<script src="/js/ui.js"></script>
+<script>document.getElementById('themeBtn').onclick = toggleTheme;</script>
+</body>
+</html>
