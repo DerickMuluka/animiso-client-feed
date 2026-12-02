@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Animiso</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/dashboard" class="logo"><span class="logo-mark">◆</span> Animiso</a>
+    <div class="nav-links">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+      <span class="nav-user" id="navUser"></span>
+      <button class="btn-ghost" id="profileBtn">Profile</button>
+      <button class="btn-ghost" id="passwordBtn">Password</button>
+      <button class="btn-ghost" id="logoutBtn">Sign out</button>
+    </div>
+  </div>
+</nav>
+
+<main class="dash">
+  <header class="dash-head">
+    <div>
+      <h1>Dashboard</h1>
+      <p class="muted">Your workspace at a glance. <span class="kbd-hint">⌘/Ctrl + K to search</span></p>
+    </div>
+    <div class="dash-actions">
+      <button class="btn-ghost" id="newClientBtn">+ Client</button>
+      <button class="btn-ghost" id="exportClientsBtn">Export CSV</button>
+      <button class="btn-primary" id="newProjectBtn">+ Project</button>
+    </div>
+  </header>
+
+  <section class="dash-stats">
+    <div class="stat-card"><span class="stat-label">Clients</span><span class="stat-value" id="statClients">—</span></div>
+    <div class="stat-card"><span class="stat-label">Active projects</span><span class="stat-value" id="statActive">—</span></div>
+    <div class="stat-card"><span class="stat-label">Updates posted</span><span class="stat-value" id="statUpdates">—</span></div>
+    <div class="stat-card"><span class="stat-label">Unread comments</span><span class="stat-value" id="statUnread">—</span></div>
+    <div class="stat-card"><span class="stat-label">Total hours</span><span class="stat-value" id="statHours">—</span></div>
+  </section>
+
+  <section class="dash-section">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <div class="filters">
+        <input id="projectSearch" placeholder="Search projects…" class="search-input">
+        <select id="statusFilter" class="select-input">
+          <option value="">All statuses</option>
+          <option value="active">Active</option>
+          <option value="paused">Paused</option>
+          <option value="completed">Completed</option>
+          <option value="archived">Archived</option>
+        </select>
+      </div>
+    </div>
+    <div id="projectsList" class="cards"></div>
+  </section>
+
+  <section class="dash-section">
+    <h2>Clients</h2>
+    <div id="clientsList" class="cards"></div>
+  </section>
+
+  <section class="dash-section">
+    <h2>Recent activity</h2>
+    <div id="activityList" class="activity-list"></div>
+  </section>
+</main>
+
+<!-- New Client Modal -->
+<div class="modal-backdrop hidden" id="clientModal">
+  <div class="modal">
+    <h3>New client</h3>
+    <form id="clientForm">
+      <label>Name <input name="name" required></label>
+      <label>Email <input name="email" type="email"></label>
+      <label>Company <input name="company"></label>
+      <label class="checkbox"><input type="checkbox" name="verify_email"> Require client to verify email on feed</label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn-primary">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- New Project Modal -->
+<div class="modal-backdrop hidden" id="projectModal">
+  <div class="modal">
+    <h3>New project</h3>
+    <form id="projectForm">
+      <label>Client <select name="client_id" required id="clientSelect"></select></label>
+      <label>Title <input name="title" required></label>
+      <label>Description <textarea name="description" rows="3"></textarea></label>
+      <label>Hourly rate <span class="opt">(optional)</span> <input name="hourly_rate" type="number" step="0.01" placeholder="e.g. 75"></label>
+      <label>Fixed budget <span class="opt">(optional)</span> <input name="budget" type="number" step="0.01" placeholder="e.g. 5000"></label>
+      <label>Template
+        <select name="template" id="templateSelect">
+          <option value="">— none —</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn-primary">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-backdrop hidden" id="profileModal">
+  <div class="modal">
+    <h3>Edit profile</h3>
+    <form id="profileForm">
+      <label>Name <input name="name" required></label>
+      <label>Business name <input name="business_name"></label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Password Modal -->
+<div class="modal-backdrop hidden" id="passwordModal">
+  <div class="modal">
+    <h3>Change password</h3>
+    <form id="passwordForm">
+      <label>Current password
+        <span class="pw-wrap">
+          <input type="password" name="current" required>
+        </span>
+      </label>
+      <label>New password <small>min 8 chars</small>
+        <span class="pw-wrap">
+          <input type="password" id="pwNext" name="next" required minlength="8">
+        </span>
+        <div class="pw-strength" data-pw-strength="pwNext"></div>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn-primary">Update</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
